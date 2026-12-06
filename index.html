@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entering Japan — Exhibitor Intelligence for Japan Trade Shows</title>
+<meta name="description" content="We read the full exhibitor lists of Japan's major trade shows and tell you which booths are worth your time.">
+<style>
+  :root{
+    --navy:#0d1526; --paper:#f7f4ee; --ink:#1c2330; --muted:#5d6879;
+    --red:#d8442c; --red-dark:#b93521; --gold:#e9a13b; --line:#e5e0d5;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Noto Sans TC","Noto Sans JP",sans-serif; color:var(--ink); background:var(--paper); line-height:1.7; font-size:17px;}
+  .wrap{max-width:1020px; margin:0 auto; padding:0 22px;}
+  header{position:sticky; top:0; z-index:20; background:rgba(13,21,38,.94); backdrop-filter:blur(8px);}
+  .bar{display:flex; align-items:center; justify-content:space-between; padding:13px 0;}
+  .brand{color:#fff; font-weight:800; font-size:19px; letter-spacing:.3px; line-height:1.2;}
+  .brand small{display:block; font-weight:500; font-size:11px; color:#aeb9cc; letter-spacing:.35em;}
+  .brand .dot{color:var(--red);}
+  .langs{display:flex; gap:6px;}
+  .langs button{border:1px solid rgba(255,255,255,.28); background:transparent; color:#c6d0e2; border-radius:999px; padding:5px 13px; font-size:13px; cursor:pointer;}
+  .langs button.on{background:#fff; color:var(--navy); border-color:#fff; font-weight:700;}
+  /* hero */
+  .hero{position:relative; background:var(--navy);}
+  .hero img{display:block; width:100%; height:min(72vh,560px); object-fit:cover; opacity:.92;}
+  .hero-shade{position:absolute; inset:0; background:linear-gradient(180deg, rgba(13,21,38,.42) 0%, rgba(13,21,38,.08) 40%, rgba(13,21,38,.78) 100%);}
+  .hero-text{position:absolute; left:0; right:0; bottom:0; color:#fff;}
+  .hero-text .wrap{padding-bottom:44px;}
+  .hero h1{font-size:clamp(30px,5.4vw,50px); line-height:1.3; font-weight:800; max-width:700px; margin-bottom:14px; text-shadow:0 2px 18px rgba(0,0,0,.35);}
+  .hero h1 .hl{color:var(--gold);}
+  .hero p{font-size:clamp(16px,2.3vw,19px); color:#e6ecf7; max-width:560px; text-shadow:0 1px 10px rgba(0,0,0,.4);}
+  /* stats */
+  .stats-band{background:var(--navy); color:#fff;}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:30px 18px; padding:44px 0;}
+  .stat b{display:block; font-size:clamp(30px,4.4vw,42px); font-weight:800; line-height:1.1; color:#fff;}
+  .stat b em{font-style:normal; color:var(--gold);}
+  .stat span{font-size:14px; color:#9fb0cc;}
+  /* difference */
+  .diff{padding:64px 0 8px; text-align:center;}
+  .diff h2{font-size:clamp(24px,3.8vw,34px); line-height:1.45; max-width:640px; margin:0 auto 14px;}
+  .diff h2 .hl{color:var(--red);}
+  .diff p{color:var(--muted); max-width:520px; margin:0 auto;}
+  /* products */
+  section{padding:56px 0 72px;}
+  .products{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; max-width:860px; margin:0 auto;}
+  .product{background:#fff; border:1px solid var(--line); border-radius:18px; padding:32px 30px; display:flex; flex-direction:column; box-shadow:0 2px 10px rgba(20,28,45,.05);}
+  .product.featured{border:2px solid var(--red); box-shadow:0 14px 34px rgba(216,68,44,.14); position:relative;}
+  .badge{position:absolute; top:-13px; left:24px; background:var(--red); color:#fff; font-size:12px; font-weight:700; letter-spacing:.08em; padding:4px 12px; border-radius:999px;}
+  .product h3{font-size:19px; margin-bottom:8px; line-height:1.45;}
+  .product p{font-size:15.5px; color:var(--muted); flex:1;}
+  .price{font-size:36px; font-weight:800; margin:18px 0 8px;}
+  .price small{font-size:13.5px; color:var(--muted); font-weight:500; margin-left:8px;}
+  .btn{display:inline-block; padding:14px 26px; border-radius:10px; text-decoration:none; font-weight:700; font-size:16px; text-align:center; transition:transform .12s ease, background .12s ease;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn.primary{background:var(--red); color:#fff; box-shadow:0 8px 22px rgba(216,68,44,.3);}
+  .btn.primary:hover{background:var(--red-dark);}
+  .btn.line{border:1px solid #cfc8b8; color:var(--ink); background:#fff;}
+  .btn.dark{background:var(--navy); color:#fff;}
+  /* weekly */
+  .weekly{background:linear-gradient(140deg, #fdf3e3, #fbe9d9); border:1px solid #f0ddba; border-radius:18px; padding:36px; text-align:center; max-width:860px; margin:0 auto;}
+  .weekly h2{font-size:clamp(22px,3.2vw,28px); margin-bottom:10px;}
+  .weekly p{color:#5d5340; margin-bottom:22px;}
+  footer{background:var(--navy); color:#93a3bd; padding:32px 0 42px; font-size:14px; margin-top:72px;}
+  footer a{color:#c6d0e2;}
+  footer .fbrand{color:#fff; font-weight:700; font-size:15px; margin-bottom:6px;}
+  [data-lang]{display:none;}
+  [data-lang].show{display:block;}
+  span[data-lang].show{display:inline;}
+  @media (max-width:640px){ .weekly{padding:28px 22px;} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">Entering Japan<span class="dot">.</span><small>進 軍 日 本</small></div>
+    <nav class="langs" aria-label="Language">
+      <button id="btn-en" class="on" onclick="setLang('en')">EN</button>
+      <button id="btn-zh" onclick="setLang('zh')">繁中</button>
+      <button id="btn-ja" onclick="setLang('ja')">日本語</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <img src="hero.jpg" alt="A trade show floor in Tokyo">
+  <div class="hero-shade"></div>
+  <div class="hero-text">
+    <div class="wrap">
+      <div data-lang="en" class="show">
+        <h1>Walk less.<br><span class="hl">Meet customers.</span></h1>
+        <p>Show floor too big to know where to start? We match your company against the exhibitors of every Japan trade show — and hand you the ~15 booths worth visiting.</p>
+      </div>
+      <div data-lang="zh">
+        <h1>少走冤枉路，<br><span class="hl">多見客戶。</span></h1>
+        <p>展場太大，不知從何逛起？我們幫你跟各大展會的參展企業配對——給你最值得去的 15 個攤位。</p>
+      </div>
+      <div data-lang="ja">
+        <h1>無駄に歩き回らない。<br><span class="hl">会うべきお客様に、会う。</span></h1>
+        <p>広大な会場で、どのブースを優先すべきかお悩みではありませんか。当社は、主要展示会の出展企業と御社の事業内容を照合し、訪問価値の高い15ブースを厳選してご案内いたします。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="wrap">
+    <div data-lang="en" class="show">
+      <div class="stats">
+        <div class="stat"><b>206</b><span>exhibitions tracked each year</span></div>
+        <div class="stat"><b>39,050</b><span>exhibitors in our library</span></div>
+        <div class="stat"><b><em>≈11 hrs</em></b><span>saved per show*</span></div>
+      </div>
+      <p style="font-size:12.5px; color:#7e8fb0; padding-bottom:26px;">*An average show in our library has 566 exhibitors and takes about 12 hours to walk in full. Your guide covers ~15 of them — the rest of that time is yours back.</p>
+    </div>
+    <div data-lang="zh">
+      <div class="stats">
+        <div class="stat"><b>206</b><span>每年追蹤的展會</span></div>
+        <div class="stat"><b>39,050</b><span>資料庫裡的參展商總數</span></div>
+        <div class="stat"><b><em>≈11 小時</em></b><span>每場展省下的時間*</span></div>
+      </div>
+      <p style="font-size:12.5px; color:#7e8fb0; padding-bottom:26px;">*以我們的資料庫計算，平均一場展有 566 家參展商，全部走完約需 12 小時。你的指南只鎖定其中約 15 家，其餘的時間就這樣省下來。</p>
+    </div>
+    <div data-lang="ja">
+      <div class="stats">
+        <div class="stat"><b>206</b><span>毎年追っている展示会</span></div>
+        <div class="stat"><b>39,050</b><span>データベースに収めた出展社</span></div>
+        <div class="stat"><b><em>≈11時間</em></b><span>1展示会で節約できる時間*</span></div>
+      </div>
+      <p style="font-size:12.5px; color:#7e8fb0; padding-bottom:26px;">*収録データの平均では、1展示会あたり出展社は566社、すべて回ると約12時間かかります。ガイドが絞り込むのは約15社だけ。その分の時間を取り戻せます。</p>
+    </div>
+  </div>
+</div>
+
+<!-- DIFFERENCE -->
+<div class="diff">
+  <div class="wrap">
+    <div data-lang="en" class="show">
+      <h2>Not another directory.<br><span class="hl">A short list, made for your company.</span></h2>
+      <p>Directories give everyone the same 1,000 names. We give you ~15 — each labelled customer, partner or competitor, with the reason it made your list.</p>
+    </div>
+    <div data-lang="zh">
+      <h2>日本展會必備<br><span class="hl">一份為你的公司量身打造的逛展指南。</span></h2>
+      <p>幫你省下無用的逛展時間，每一家都標明是客戶、夥伴還是競品，並附上入選的理由。</p>
+    </div>
+    <div data-lang="ja">
+      <h2>日本の展示会に欠かせない<br><span class="hl">御社のためだけにお作りする、来場ガイドです。</span></h2>
+      <p>無駄な見学時間を削減いたします。選定した各社には、顧客・パートナー・競合の区分と、選定理由を明記しております。</p>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section>
+  <div class="wrap">
+    <div data-lang="en" class="show">
+      <div class="products">
+        <div class="product">
+          <h3>Free Sample Edition</h3>
+          <p>This month's shows, in sample form. Judge the quality first.</p>
+          <div class="price">$0<small>free download</small></div>
+          <a class="btn line" href="https://banga16.gumroad.com/l/december-2026-free-sample">Download the free sample</a>
+        </div>
+        <div class="product featured">
+          <span class="badge">PERSONALISED</span>
+          <h3>Your Monthly Matches in Japan</h3>
+          <p>Your matches across this month's shows in Japan. In your inbox before the show opens.</p>
+          <div class="price">$99<small>one-time</small></div>
+          <a class="btn primary" href="https://banga16.gumroad.com/l/exhibitor-guide-quarterly-edition">Get my matches</a>
+        </div>
+      </div>
+    </div>
+    <div data-lang="zh">
+      <div class="products">
+        <div class="product">
+          <h3>免費樣本</h3>
+          <p>我們提供的名單樣本，欄位格式一目了然。</p>
+          <div class="price">$0<small>免費下載</small></div>
+          <a class="btn line" href="https://banga16.gumroad.com/l/december-2026-free-sample">下載免費樣本</a>
+        </div>
+        <div class="product featured">
+          <span class="badge">個人化</span>
+          <h3>你的本月專屬配對清單</h3>
+          <p>從當月日本展會中，專為你的公司配對的客戶名單，開展前寄到你的信箱。</p>
+          <div class="price">$99<small>一次性</small></div>
+          <a class="btn primary" href="https://banga16.gumroad.com/l/exhibitor-guide-quarterly-edition">取得我的配對</a>
+        </div>
+      </div>
+    </div>
+    <div data-lang="ja">
+      <div class="products">
+        <div class="product">
+          <h3>無料サンプル</h3>
+          <p>当社がご提供するリストのサンプルです。項目構成をひと目でご確認いただけます。</p>
+          <div class="price">$0<small>無料ダウンロード</small></div>
+          <a class="btn line" href="https://banga16.gumroad.com/l/december-2026-free-sample">無料サンプルをダウンロード</a>
+        </div>
+        <div class="product featured">
+          <span class="badge">あなた専用</span>
+          <h3>今月の御社専用マッチングリスト</h3>
+          <p>当月開催の日本の展示会より、御社のために選定した顧客リストを、開幕前にメールにてお届けいたします。</p>
+          <div class="price">$99<small>買い切り</small></div>
+          <a class="btn primary" href="https://banga16.gumroad.com/l/exhibitor-guide-quarterly-edition">自分のリストを受け取る</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEEKLY -->
+<div class="wrap">
+  <div class="weekly">
+    <div data-lang="en" class="show">
+      <h2>Entering Japan × 進軍日本</h2>
+      <p>Japan's startup ecosystem, in numbers. Free, every Wednesday.</p>
+      <a class="btn dark" href="https://enteringjapan.substack.com">Subscribe free on Substack</a>
+    </div>
+    <div data-lang="zh">
+      <h2>Entering Japan × 進軍日本</h2>
+      <p>每週三免費送上：日本新創圈的一週精華。</p>
+      <a class="btn dark" href="https://enteringjapan.substack.com">在 Substack 免費訂閱</a>
+    </div>
+    <div data-lang="ja">
+      <h2>Entering Japan × 進軍日本</h2>
+      <p>毎週水曜日、無料でお届け：日本のスタートアップシーンの1週間のハイライト。</p>
+      <a class="btn dark" href="https://enteringjapan.substack.com">Substackで無料購読</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">Entering Japan<span style="color:var(--red)">.</span></div>
+    <span data-lang="en" class="show">Exhibitor intelligence for Japan trade shows. Contact: <a href="mailto:enteringjapanjp@gmail.com">enteringjapanjp@gmail.com</a></span>
+    <span data-lang="zh">專門整理日本展會的參展商情報。聯絡我們：<a href="mailto:enteringjapanjp@gmail.com">enteringjapanjp@gmail.com</a></span>
+    <span data-lang="ja">日本の展示会の出展社情報を、専門に扱っています。お問い合わせ：<a href="mailto:enteringjapanjp@gmail.com">enteringjapanjp@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+function setLang(l){
+  document.querySelectorAll('[data-lang]').forEach(function(el){
+    el.classList.toggle('show', el.getAttribute('data-lang')===l);
+  });
+  ['en','zh','ja'].forEach(function(x){
+    document.getElementById('btn-'+x).classList.toggle('on', x===l);
+  });
+  document.documentElement.lang = (l==='zh' ? 'zh-Hant' : l);
+}
+</script>
+</body>
+</html>
